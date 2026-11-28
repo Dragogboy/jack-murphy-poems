@@ -183,9 +183,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <main id="poemArea"></main>
 
 <section class="about band" id="about"><div class="wrap">
-  <h2>About the work</h2>
-  <p>These poems return again and again to sacred objects left in the wrong hands or the wrong weather: an altar stripped bare, a tipped chalice, a hearth that becomes a usurper. Their language borrows from scripture and ritual (the veil, the Crumb, the martyrs, a Judas) and sets it against small, physical life: pests, vines, smoke, moss.</p>
-  <p>What holds them together is an insistence that emptiness is not absence. A flame is still dying above the mouse. A form of light still walks the bank. Someone is here, simply waiting.</p>
+  <h2>About Jack</h2>
+  <p>Jack Murphy is a young writer from North Carolina.</p>
+  <p>He began writing in seventh grade, when he started at a classical Christian school. There he was introduced to classic literature, which inspired him to write his own poems.</p>
+  <p>Jack is an Anglo-Catholic, and his faith shapes his writing: its altars and chalices, its martyrs and veils, and its conviction that something holy remains even in ruin.</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
@@ -240,7 +241,7 @@ document.getElementById("poemArea").innerHTML = poems.map((p, i) => {
       <div class="text">${p.stanzas.map(s => `<p class="st">${s.map(l => `<span>${esc(l)}</span>`).join("")}</p>`).join("")}</div>
       <div class="pager">
         ${prev ? `<a href="#${prev.id}">← ${esc(prev.title)}</a>` : `<a href="#poems">← All poems</a>`}
-        ${next ? `<a href="#${next.id}">${esc(next.title)} →</a>` : `<a href="#about">About the work →</a>`}
+        ${next ? `<a href="#${next.id}">${esc(next.title)} →</a>` : `<a href="#about">About Jack →</a>`}
       </div>
     </div>
   </div></article>`;
