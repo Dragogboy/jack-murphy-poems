@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Murphy — Poems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, reverent, a little haunted; lots of air.
+   IDEA: a ruined chapel at dusk; each poem a station you walk to under one candle.
+   PICTURE: a broken gothic window, vine through the tracery, a brass chain lowering a blood-red candle.
+   COLOUR and TYPE: limewashed stone, soot ink, candle red; IM Fell English titles, Spectral text.
+   LAYOUT: stone band with name over the window, an index of first lines, then each poem set alone. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4de,#141316);--bg2:light-dark(#dcd8d0,#1c1a1e);
+--ink:light-dark(#1d1b20,#ebe5da);--mute:light-dark(#5d5862,#a39d95);
+--red:light-dark(#8e1a1f,#d0453f);--stone:light-dark(#c6c0b5,#2c2a2f);--stone2:light-dark(#b2ab9f,#3a373d);
+--leaf:light-dark(#4f6b45,#7d9a6f);--brass:light-dark(#9a7a3b,#c9a35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--stone)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
+nav .mark{font-family:"IM Fell English",serif;font-size:21px;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;color:var(--mute)}
+nav a.l:hover,nav a.l:focus-visible{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.hero{background:var(--bg2);border-bottom:1px solid var(--stone)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(56px,10vw,120px);letter-spacing:-.01em}
+.hero .sub{font-family:"IM Fell English",serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);color:var(--red);margin:12px 0 22px}
+.hero p{max-width:34em;color:var(--mute);margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--ink);text-decoration:none;font-size:16px;background:none;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.fig{position:relative;aspect-ratio:5/6;max-height:640px;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.flame{transform-origin:200px 382px;animation:fl 2.6s ease-in-out infinite}
+.glow{animation:gl 2.6s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:scale(1,1)}30%{transform:scale(.92,1.08) skewX(2deg)}60%{transform:scale(1.04,.94) skewX(-2deg)}}
+@keyframes gl{0%,100%{opacity:.55}50%{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.flame,.glow{animation:none}html{scroll-behavior:auto}}
+.idx h2,.about h2{font-size:clamp(32px,4vw,44px);margin-bottom:20px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--stone)}
+.list li{border-bottom:1px solid var(--stone)}
+.list a{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:6px 18px;align-items:baseline;padding:20px 4px;text-decoration:none}
+.list a:hover h3,.list a:focus-visible h3{color:var(--red)}
+.list .n{font-family:"IM Fell English",serif;font-size:32px;color:var(--red);line-height:1}
+.list h3{font-size:clamp(26px,3vw,34px)}
+.list .first{grid-column:2;color:var(--mute);font-style:italic}
+.list .ln{grid-row:1;grid-column:3;color:var(--mute);font-size:14px;white-space:nowrap}
+.poem{border-top:1px solid var(--stone)}
+.poem:nth-of-type(even){background:var(--bg2)}
+.poem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,5vw,72px)}
+.poem header{position:sticky;top:90px;align-self:start}
+.poem .n{font-family:"IM Fell English",serif;font-size:clamp(64px,8vw,104px);color:var(--red);line-height:.9;display:block}
+.poem h2{font-size:clamp(36px,5vw,52px);margin:10px 0 8px}
+.poem .by{color:var(--mute);font-style:italic;margin:0 0 18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools .btn{font-size:14px;padding:8px 14px}
+.text{font-size:clamp(18px,1.9vw,21px);line-height:1.75;padding-top:8px}
+.st{margin:0 0 1.6em}
+.st span{display:block;padding-left:1.4em;text-indent:-1.4em}
+.st:first-child span:first-child::first-letter{font-family:"IM Fell English",serif;font-size:2.1em;color:var(--red);line-height:1}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:15px}
+.pager a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.pager a:hover{color:var(--red)}
+.about .wrap{max-width:780px}
+.about p{margin:0 0 1em}
+.about ul{padding-left:1.1em;color:var(--mute)}
+footer{border-top:1px solid var(--stone);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+@media(max-width:800px){
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.fig{max-height:440px;aspect-ratio:1/1;order:2}
+.poem .wrap{grid-template-columns:minmax(0,1fr)}
+.poem header{position:static}
+}
+@media(max-width:600px){
+.list a{grid-template-columns:2.2em minmax(0,1fr)}
+.list .ln{display:none}
+.list .n{font-size:26px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="mark" href="#top">Jack Murphy</a>
+  <a class="l" href="#poems">Poems</a>
+  <a class="l" href="#about">About</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Jack Murphy</h1>
+    <div class="sub">Poems of ruin, fire and waiting</div>
+    <p>Three poems about holy places after the people have gone: a chapel given over to rats and vines, a stream that carries a spilled chalice, a hearth that turns on its house. In each, something remains.</p>
+    <a class="btn" href="#poems">Read the poems</a>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <radialGradient id="halo" cx="200" cy="310" r="170" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ffb35a" stop-opacity=".55"/><stop offset=".4" stop-color="#ff8a3a" stop-opacity=".16"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a3550"/><stop offset=".7" stop-color="#7a5a6a"/><stop offset="1" stop-color="#c58a6a"/>
+        </linearGradient>
+        <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#5e0d12"/><stop offset=".45" stop-color="#b3252b"/><stop offset="1" stop-color="#6d1015"/></linearGradient>
+        <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".6" stop-color="#ffc55a"/><stop offset="1" stop-color="#fff3c4"/></linearGradient>
+        <path id="lf" d="M0 0C8-10 22-10 26 0C22 10 8 10 0 0Z"/>
+        <clipPath id="win"><path d="M110 470V200Q110 70 200 30Q290 70 290 200V470Z"/></clipPath>
+      </defs>
+      <!-- wall -->
+      <rect width="400" height="480" fill="var(--stone)"/>
+      <g fill="var(--stone2)" opacity=".55">
+        <rect x="0" y="40" width="70" height="34"/><rect x="330" y="96" width="70" height="34"/><rect x="20" y="300" width="60" height="30"/><rect x="320" y="360" width="80" height="30"/><rect x="0" y="180" width="44" height="30"/><rect x="350" y="230" width="50" height="30"/>
+      </g>
+      <!-- window opening -->
+      <path d="M100 480V200Q100 58 200 18Q300 58 300 200V480Z" fill="var(--stone2)"/>
+      <g clip-path="url(#win)">
+        <rect width="400" height="480" fill="url(#sky)"/>
+        <circle cx="250" cy="120" r="16" fill="#f2e6cf" opacity=".85"/>
+        <!-- broken tracery -->
+        <g stroke="var(--stone2)" stroke-width="9" fill="none" stroke-linecap="round">
+          <path d="M200 30V150"/><path d="M200 200V250"/>
+          <path d="M110 220Q155 150 200 150Q245 150 290 220"/>
+          <circle cx="200" cy="105" r="34"/>
+        </g>
+        <!-- fallen rubble -->
+        <g fill="var(--stone2)"><path d="M110 470L150 430L190 452L232 420L290 448V480H110Z"/></g>
+        <g fill="var(--stone)"><path d="M140 470l20-18 22 10-6 14z"/><path d="M226 470l18-26 30 14-4 18z"/></g>
+      </g>
+      <!-- vine climbing tracery -->
+      <g fill="none" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round">
+        <path d="M96 480C80 400 120 360 108 300S140 210 168 150 210 70 236 64"/>
+        <path d="M108 300C132 296 140 278 150 262"/>
+      </g>
+      <g fill="var(--leaf)">
+        <use href="#lf" transform="translate(100 420) rotate(-30)"/><use href="#lf" transform="translate(118 350) rotate(20)"/><use href="#lf" transform="translate(110 300) rotate(-50)"/><use href="#lf" transform="translate(150 262) rotate(40)"/><use href="#lf" transform="translate(140 210) rotate(-20)"/><use href="#lf" transform="translate(170 148) rotate(30)"/><use href="#lf" transform="translate(206 86) rotate(-40)"/><use href="#lf" transform="translate(236 64) rotate(60)"/>
+      </g>
+      <!-- chain -->
+      <g stroke="var(--brass)" stroke-width="2.4" fill="none">
+        <path d="M200 0V300" stroke-dasharray="7 4"/>
+        <path d="M170 312L200 296L230 312"/>
+      </g>
+      <!-- glow -->
+      <circle class="glow" cx="200" cy="310" r="170" fill="url(#halo)"/>
+      <!-- holder + candle -->
+      <path d="M168 312H232L222 336H178Z" fill="var(--brass)"/>
+      <path d="M176 336H224" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
+      <rect x="186" y="336" width="28" height="56" fill="url(#wax)" transform="translate(0 0)"/>
+      <path d="M186 336h28v6c-6 3-6 10-10 10s-4-6-8-6-6 4-10 2z" fill="#c43239"/>
+      <rect x="198" y="324" width="4" height="12" fill="#2a1a12" transform="translate(0 0)"/>
+      <!-- flame drawn upward from wick at ~ y=324; rotate group so it sits on top -->
+      <g transform="translate(0 -60)">
+        <path class="flame" d="M200 382C188 368 192 352 200 336C208 352 212 368 200 382Z" fill="url(#fire)"/>
+      </g>
+      <!-- mouse on slab -->
+      <rect x="128" y="440" width="144" height="12" fill="var(--stone2)"/>
+      <g fill="var(--ink)" opacity=".85">
+        <ellipse cx="238" cy="432" rx="14" ry="8"/><circle cx="252" cy="428" r="5"/><circle cx="249" cy="422" r="3"/>
+        <path d="M224 434C212 440 206 432 198 438" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+      </g>
+      <circle cx="264" cy="436" r="3" fill="#d9c08a"/>
+    </svg>
+  </div>
+</div></header>
+
+<section class="idx band" id="poems"><div class="wrap">
+  <h2>Poems</h2>
+  <ol class="list" id="list"></ol>
+</div></section>
+
+<main id="poemArea"></main>
+
+<section class="about band" id="about"><div class="wrap">
+  <h2>About the work</h2>
+  <p>These poems return again and again to sacred objects left in the wrong hands or the wrong weather: an altar stripped bare, a tipped chalice, a hearth that becomes a usurper. Their language borrows from scripture and ritual (the veil, the Crumb, the martyrs, a Judas) and sets it against small, physical life: pests, vines, smoke, moss.</p>
+  <p>What holds them together is an insistence that emptiness is not absence. A flame is still dying above the mouse. A form of light still walks the bank. Someone is here, simply waiting.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>All poems © Jack Murphy. All rights reserved.</span>
+  <a href="#top">Back to top</a>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const poems = [
+  { id: "church-rubble", title: "Church Rubble", stanzas: [
+    ["Cracks wash along the Cobblestone","The etched brilliant panels are muted","Sacred benches are a feast for pests to roam","The rats below at last worship included"],
+    ["The altar is cold and naked","The Holy of Holies’ veil is undone","Yet this dusted slab is not vacant","A vine reigns; a mouse nibbles the Crumb"],
+    ["A brass chain holds a blood-red candle","Above the mouse a dim flame dying","A faint warmth presses every angle","Someone is here, simply waiting"]
+  ]},
+  { id: "not-forgotten", title: "Not Forgotten", stanzas: [
+    ["Trees ever-golden were commanded","Breeze timidly nagging","A chalice on its side reprimanded","A stream ran along it racing","And was tainted by blood"],
+    ["A hollow shadow licked its lips","Its garments were tightly praying to remain","It arched over the murder to take some sips","And stumbled in the track in vain","No signs of life resurfaced"],
+    ["A form of light strides the bank","The breeze now blew about not","The greenery abides; knows its rank","The chalice recited his thought","And out rise the martyrs"]
+  ]},
+  { id: "a-fireplace", title: "A Fireplace", stanzas: [
+    ["Pop, pop, pop","A civil smoke warms the company","Click, Click, clank","That horrid intruder,","Such a glowing fury","The flames crawl about","Now broke out of its place","The new emperor of the room","The oak ground is not safe","A kingdom again feasts","The back door hails its caesar","All surrounding earth screams","A trained tree out back","Once pleasing to the eye","It’s thick emerald moss a Judas","Now dust returned below"]
+  ]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const roman = ["I","II","III","IV","V","VI"];
+const count = p => p.stanzas.reduce((a, s) => a + s.length, 0);
+
+document.getElementById("list").innerHTML = poems.map((p, i) => `
+  <li><a href="#${p.id}">
+    <span class="n">${roman[i]}</span>
+    <h3>${esc(p.title)}</h3>
+    <span class="ln">${count(p)} lines</span>
+    <span class="first">${esc(p.stanzas[0][0])}…</span>
+  </a></li>`).join("");
+
+document.getElementById("poemArea").innerHTML = poems.map((p, i) => {
+  const prev = poems[i - 1], next = poems[i + 1];
+  return `<article class="poem band" id="${p.id}"><div class="wrap">
+    <header>
+      <span class="n">${roman[i]}</span>
+      <h2>${esc(p.title)}</h2>
+      <p class="by">by Jack Murphy</p>
+      <div class="tools">
+        <button class="btn" data-copy="${i}">Copy poem</button>
+        <button class="btn" data-link="${p.id}">Copy link</button>
+      </div>
+    </header>
+    <div>
+      <div class="text">${p.stanzas.map(s => `<p class="st">${s.map(l => `<span>${esc(l)}</span>`).join("")}</p>`).join("")}</div>
+      <div class="pager">
+        ${prev ? `<a href="#${prev.id}">← ${esc(prev.title)}</a>` : `<a href="#poems">← All poems</a>`}
+        ${next ? `<a href="#${next.id}">${esc(next.title)} →</a>` : `<a href="#about">About the work →</a>`}
+      </div>
+    </div>
+  </div></article>`;
+}).join("");
+
+const toast = document.getElementById("toast");
+let tt;
+const say = m => { toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 1800); };
+const copy = async (text, msg) => {
+  try { await navigator.clipboard.writeText(text); say(msg); }
+  catch (e) { say("Copy isn’t allowed here. Select the text instead."); }
+};
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-copy]");
+  if (c) { const p = poems[+c.dataset.copy]; copy(`${p.title}\nby Jack Murphy\n\n${p.stanzas.map(s => s.join("\n")).join("\n\n")}`, "Poem copied"); return; }
+  const l = e.target.closest("[data-link]");
+  if (l) { const u = location.href.split("#")[0] + "#" + l.dataset.link; copy(u, "Link copied"); }
+});
+const go = () => { const h = location.hash.slice(1); if (h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } };
+window.addEventListener("load", go);
+}
+</script>
+</body>
+</html>
