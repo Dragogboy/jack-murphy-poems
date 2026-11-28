@@ -108,7 +108,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="fig" aria-hidden="true">
     <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <radialGradient id="halo" cx="200" cy="310" r="170" gradientUnits="userSpaceOnUse">
+        <radialGradient id="halo" cx="200" cy="230" r="170" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#ffb35a" stop-opacity=".55"/><stop offset=".4" stop-color="#ff8a3a" stop-opacity=".16"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -149,19 +149,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </g>
       <!-- chain -->
       <g stroke="var(--brass)" stroke-width="2.4" fill="none">
-        <path d="M200 0V300" stroke-dasharray="7 4"/>
-        <path d="M170 312L200 296L230 312"/>
+        <path d="M200 0V190" stroke-dasharray="7 4"/>
+        <path d="M168 312L200 190L232 312"/>
       </g>
       <!-- glow -->
-      <circle class="glow" cx="200" cy="310" r="170" fill="url(#halo)"/>
+      <circle class="glow" cx="200" cy="230" r="170" fill="url(#halo)"/>
       <!-- holder + candle -->
       <path d="M168 312H232L222 336H178Z" fill="var(--brass)"/>
       <path d="M176 336H224" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
-      <rect x="186" y="336" width="28" height="56" fill="url(#wax)" transform="translate(0 0)"/>
-      <path d="M186 336h28v6c-6 3-6 10-10 10s-4-6-8-6-6 4-10 2z" fill="#c43239"/>
-      <rect x="198" y="324" width="4" height="12" fill="#2a1a12" transform="translate(0 0)"/>
-      <!-- flame drawn upward from wick at ~ y=324; rotate group so it sits on top -->
-      <g transform="translate(0 -60)">
+      <rect x="186" y="256" width="28" height="56" fill="url(#wax)"/>
+      <path d="M186 256h28v6c-6 3-6 10-10 10s-4-6-8-6-6 4-10 2z" fill="#c43239"/>
+      <rect x="198" y="244" width="4" height="12" fill="#2a1a12"/>
+      <!-- flame sits on the wick at y=244 -->
+      <g transform="translate(0 -134)">
         <path class="flame" d="M200 382C188 368 192 352 200 336C208 352 212 368 200 382Z" fill="url(#fire)"/>
       </g>
       <!-- mouse on slab -->
